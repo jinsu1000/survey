@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康习惯小测试</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f5f9fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        .question {
+            margin-bottom: 25px;
+        }
+        .question p {
+            font-size: 16px;
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            display: none;
+        }
+        .result h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>健康习惯小调查问卷</h1>
+        <form id="healthForm">
+            <!-- 第1题 -->
+            <div class="question">
+                <p>1. 你平均每天睡几个小时？</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="1" required> 少于6小时</label>
+                    <label><input type="radio" name="q1" value="2"> 6-7小时</label>
+                    <label><input type="radio" name="q1" value="3"> 7-9小时（推荐）</label>
+                </div>
+            </div>
+
+            <!-- 第2题 -->
+            <div class="question">
+                <p>2. 你每周运动几次？</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="1"> 几乎不运动</label>
+                    <label><input type="radio" name="q2" value="2"> 1-2次</label>
+                    <label><input type="radio" name="q2" value="3"> 3次及以上</label>
+                </div>
+            </div>
+
+            <!-- 第3题 -->
+            <div class="question">
+                <p>3. 你每天吃蔬菜水果吗？</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="1"> 基本不吃</label>
+                    <label><input type="radio" name="q3" value="2"> 偶尔吃</label>
+                    <label><input type="radio" name="q3" value="3"> 每天都吃</label>
+                </div>
+            </div>
+
+            <button type="submit">查看我的健康习惯分析</button>
+        </form>
+
+        <!-- 结果展示区 -->
+        <div class="result" id="resultBox">
+            <h3>你的健康习惯评估结果</h3>
+            <p id="resultText"></p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('healthForm');
+        const resultBox = document.getElementById('resultBox');
+        const resultText = document.getElementById('resultText');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取答案分数
+            const q1 = parseInt(document.querySelector('input[name="q1"]:checked').value);
+            const q2 = parseInt(document.querySelector('input[name="q2"]:checked').value);
+            const q3 = parseInt(document.querySelector('input[name="q3"]:checked').value);
+            
+            const total = q1 + q2 + q3;
+            let advice = '';
+
+            // 结果分析
+            if (total >= 8) {
+                advice = "✅ 优秀！你的健康习惯非常好，继续保持规律睡眠、运动和饮食，身体会一直保持最佳状态～";
+            } else if (total >= 5) {
+                advice = "⚠️ 良好！你的健康习惯基本合格，但可以在睡眠、运动或蔬果摄入上再提升一点，会更健康哦！";
+            } else {
+                advice = "🔴 需要改善！你的健康习惯偏弱，建议优先保证睡眠、每周运动2-3次、每天吃蔬菜水果，身体会慢慢变好～";
+            }
+
+            // 显示结果
+            resultText.innerText = `你的得分：${total}/9\n${advice}`;
+            resultBox.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
